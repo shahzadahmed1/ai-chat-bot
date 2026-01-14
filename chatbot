@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Knowledge Chatbot</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#020617,#0f172a);color:#e5e7eb;height:100vh}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(15,23,42,0.9)}
+header h1{color:#38bdf8}
+.container{display:flex;height:calc(100vh - 70px)}
+.sidebar{width:260px;background:#020617;padding:20px;border-right:1px solid #1e293b}
+.sidebar h3{color:#38bdf8;margin-bottom:15px}
+.sidebar button{width:100%;padding:12px;margin-bottom:10px;border:none;border-radius:12px;background:#0f172a;color:#e5e7eb;cursor:pointer}
+.sidebar button:hover{background:#38bdf8;color:#020617}
+.chat-area{flex:1;display:flex;flex-direction:column}
+.chat-box{flex:1;padding:25px;overflow-y:auto}
+.message{max-width:75%;padding:14px 18px;margin-bottom:12px;border-radius:18px;animation:fade .3s ease}
+.user{background:#38bdf8;color:#020617;margin-left:auto}
+.bot{background:#1e293b}
+.input-area{display:flex;padding:15px;background:#020617;border-top:1px solid #1e293b}
+.input-area input{flex:1;padding:12px;border:none;border-radius:12px}
+.input-area button{margin-left:10px;padding:12px 22px;border:none;border-radius:12px;background:#38bdf8;cursor:pointer}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+@media(max-width:768px){.sidebar{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Knowledge Chatbot</h1>
+<p>Alphabets • GK • Learning</p>
+</header>
+
+<div class="container">
+<div class="sidebar">
+<h3>Quick Topics</h3>
+<button onclick="preset('alphabet')">Alphabets</button>
+<button onclick="preset('gk')">General Knowledge</button>
+<button onclick="preset('math')">Math</button>
+<button onclick="preset('science')">Science</button>
+<button onclick="preset('clear')">Clear Chat</button>
+</div>
+
+<div class="chat-area">
+<div class="chat-box" id="chatBox">
+<div class="message bot">Hello 👋 I am an educational chatbot. Ask me about alphabets, GK, math, science and more!</div>
+</div>
+<div class="input-area">
+<input type="text" id="userInput" placeholder="Ask something..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()">Send</button>
+</div>
+</div>
+</div>
+
+<script>
+const chatBox=document.getElementById('chatBox');
+const userInput=document.getElementById('userInput');
+
+function sendMessage(){
+ const text=userInput.value.trim();
+ if(text==='')return;
+ addMessage(text,'user');
+ userInput.value='';
+ setTimeout(()=>{addMessage(botReply(text),'bot')},500);
+}
+
+function addMessage(text,type){
+ const div=document.createElement('div');
+ div.className=`message ${type}`;
+ div.innerText=text;
+ chatBox.appendChild(div);
+ chatBox.scrollTop=chatBox.scrollHeight;
+}
+
+function botReply(msg){
+ msg=msg.toLowerCase();
+
+ // Alphabets
+ if(msg==='alphabet' || msg.includes('alphabets'))
+  return 'Alphabets: A for Apple, B for Ball, C for Cat, D for Dog... Z for Zebra.';
+ if(msg.startsWith('a')) return 'A is for Apple 🍎';
+ if(msg.startsWith('b')) return 'B is for Ball ⚽';
+ if(msg.startsWith('c')) return 'C is for Cat 🐱';
+
+ // General Knowledge
+ if(msg.includes('capital of pakistan')) return 'The capital of Pakistan is Islamabad.';
+ if(msg.includes('largest planet')) return 'Jupiter is the largest planet in our solar system.';
+ if(msg.includes('father of computer')) return 'Charles Babbage is known as the father of computer.';
+
+ // Math
+ if(msg.includes('2+2')) return '2 + 2 = 4';
+ if(msg.includes('table of 2')) return 'Table of 2: 2, 4, 6, 8, 10';
+
+ // Science
+ if(msg.includes('water formula')) return 'The chemical formula of water is H₂O.';
+ if(msg.includes('sun')) return 'The Sun is a star at the center of our solar system.';
+
+ return '🤖 I can teach alphabets, general knowledge, math and science. Try asking something specific!';
+}
+
+function preset(type){
+ if(type==='clear'){
+  chatBox.innerHTML='<div class="message bot">Chat cleared ✅</div>';
+  return;
+ }
+ addMessage(type,'user');
+ addMessage(botReply(type),'bot');
+}
+</script>
+
+</body>
+</html>
